@@ -19,12 +19,13 @@ initial begin
     a = 8'd10; 
     b = 8'd5;
 
-    alu_op = 3'b000; #10; // ADD
-    alu_op = 3'b001; #10; // SUB
-    alu_op = 3'b010; #10; // AND
-    alu_op = 3'b011; #10; // OR
+    alu_op = 3'b000; #10; // add
+    alu_op = 3'b001; #10; // sub
+    alu_op = 3'b010; #10; // and
+    alu_op = 3'b011; #10; // or
 
     $finish;
 end
 
 endmodule
+

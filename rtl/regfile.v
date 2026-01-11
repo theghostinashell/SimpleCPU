@@ -2,17 +2,30 @@ module regfile (
     input        clk,
     input        reset,
 
-    input  [1:0] ra1,   // read address 1
-    input  [1:0] ra2,   // read address 2
-    output [7:0] rd1,   // read data 1
-    output [7:0] rd2,   // read data 2
+    // reading
+    input  [1:0] ra1,   
+    input  [1:0] ra2,   
+    output [7:0] rd1,   
+    output [7:0] rd2,   
 
-    input  [1:0] wa,    // write address
-    input  [7:0] wd,    // write data
-    input        we     // write enable
+    // writing
+    input  [1:0] wa,    
+    input  [7:0] wd,    
+    input        we     
 );
 
 reg [7:0] regs [0:3];
+
+
+//this is the temp simple seed for simulation only 
+initial begin
+    regs[0] = 8'd0;
+    regs[1] = 8'd10;
+    regs[2] = 8'd5;
+    regs[3] = 8'd0;
+end
+
+
 
 assign rd1 = regs[ra1];
 assign rd2 = regs[ra2];
